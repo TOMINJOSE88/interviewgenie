@@ -46,5 +46,5 @@ The web pages are in `public/`, the only folder the server makes downloadable.
 npm test
 ```
 
-The tests use the database in `MONGO_URI` and add, then remove, a user with the email `test@gmail.com`.
-Point it at a test database, not one with real data. OpenAI calls are mocked.
+The tests use stand-ins for the database and OpenAI, so they need no `.env` file or accounts.
+GitHub runs them on every pull request.
