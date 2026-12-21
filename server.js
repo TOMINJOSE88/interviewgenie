@@ -7,6 +7,7 @@ const axios = require('axios');
 const mongoose = require('mongoose');
 const session = require('express-session');
 const bcrypt = require('bcrypt');
+const crypto = require('crypto');
 const User = require('./User');
 require('dotenv').config();
 
@@ -16,11 +17,11 @@ const app = express();
 app.use(cors({ origin: true, credentials: true }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static(path.join(__dirname)));
+app.use(express.static(path.join(__dirname, 'public')));
 
 // Landing page route
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'landing.html'));
+  res.sendFile(path.join(__dirname, 'public', 'landing.html'));
 });
 
 // Prevent caching for HTML
@@ -33,7 +34,8 @@ app.use((req, res, next) => {
 
 // Session configuration
 app.use(session({
-  secret: 'interviewgenie-secret-key',
+  // Without SESSION_SECRET a random one is used, so logins end when the server restarts
+  secret: process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex'),
   resave: false,
   saveUninitialized: false,
   cookie: {

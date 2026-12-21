@@ -27,6 +27,7 @@ You need Node.js 18 or newer, a MongoDB database and an OpenAI API key.
    ```
    MONGO_URI=your-mongodb-connection-string
    OPENAI_API_KEY=your-openai-key
+   SESSION_SECRET=a-long-random-string
    ```
 
 3. Start the server:
@@ -36,6 +37,8 @@ You need Node.js 18 or newer, a MongoDB database and an OpenAI API key.
    ```
 
 4. Open http://localhost:3000
+
+The web pages are in `public/`, the only folder the server makes downloadable.
 
 ## Tests
 

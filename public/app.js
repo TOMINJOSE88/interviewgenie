@@ -108,11 +108,14 @@ async function loadSavedQA() {
     box.style.margin = '20px 0';
     box.style.border = '1px dashed gold';
     box.style.padding = '10px';
-    box.innerHTML = `
-      <strong>${item.topic}</strong>
-      <pre>${item.content}</pre>
-      <button onclick="deleteQA('${item.topic}')">✖ Delete</button>
-    `;
+    const title = document.createElement('strong');
+    title.textContent = item.topic;
+    const answer = document.createElement('pre');
+    answer.textContent = item.content;
+    const remove = document.createElement('button');
+    remove.textContent = '✖ Delete';
+    remove.addEventListener('click', () => deleteQA(item.topic));
+    box.append(title, answer, remove);
     container.appendChild(box);
   });
 }
