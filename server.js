@@ -159,7 +159,7 @@ app.get('/saved-qa', async (req, res) => {
 });
 
 // Delete Q&A
-app.post('/delete-qa', async (req, res) => {
+app.post('/delete-qa', isAuthenticated, async (req, res) => {
   const { topic } = req.body;
   const userId = req.session.user?.id;
 
